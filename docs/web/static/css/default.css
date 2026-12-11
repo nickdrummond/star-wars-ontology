@@ -1,0 +1,446 @@
+/* Mobile first design */
+
+@import url("reset.css");
+@import url("theme.css");
+@import url("owl.css");
+@import url("characteristics.css");
+
+/* allow animation over non-numeric height values */
+:root {
+    interpolate-size: allow-keywords;
+}
+
+/* Components */
+
+/* Flex layout - see https://css-tricks.com/snippets/css/a-guide-to-flexbox/ */
+body.wrapper {
+    display: flex;
+    flex-flow: row wrap;
+}
+
+#menu, #title {
+    margin: 5px;
+    width: 100%;
+}
+
+#title .group {
+    display: flex;
+    flex: 4;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#menu {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+#menu.hidden {
+    height: 0;
+}
+
+#content {
+    margin: 1rem 0.5rem;
+}
+
+#main {
+    width: 100%;
+    overflow: hidden;
+}
+
+#graph {
+    height: 100rem;
+    width: 50rem;
+}
+#search-form {
+    flex: 4;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0.5rem;
+}
+
+#search {
+    width: 100%;
+    height: 2rem;
+    border-radius: 1rem;
+    border: solid 2px rgba(125, 125, 125, 0.8);
+    padding-left: 10px;
+}
+
+#search-results {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    width: 100%;
+    left: 0;
+    background-color: #000;
+    border: solid 1px #000;
+    margin: 0;
+    padding-left: 0.5rem;
+    z-index: 1000;
+}
+
+#search-results li {
+    list-style: none;
+    white-space: nowrap;
+}
+
+/* Needed to prevent the icon from taking space when we move it left "inside" the search field */
+.search-icon-wrapper {
+    position: relative;
+    height: 1.5em;
+    width: 0;
+}
+
+.search-icon {
+    border: none;
+    width: 1.5em;
+    margin-left: 0.5em;
+    background-size: contain;
+    background-color: inherit;
+    background-repeat: no-repeat;
+    background-image: url("../images/search-svgrepo-com.svg");
+    position: absolute;
+    left: -2.5rem;
+    top: 0.2rem;
+    cursor: pointer;
+}
+
+#search::-webkit-search-cancel-button {
+    margin-right: 2.5rem;
+}
+
+#burger {
+    margin-right: 0.5rem;
+    font-size: 2.5rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#ontology-selector {
+    width: fit-content;
+    position: relative;
+}
+
+#ontology-selector .current-ontology {
+    font-weight: 400;
+    margin: 0 0.5rem;
+    padding: 0.5rem;
+    height: 1rem;
+    border-radius: 1rem;
+    border: solid 2px rgba(125, 125, 125, 0.8);
+    cursor: pointer;
+}
+
+#ontology-selector ul {
+    opacity: 0;
+    position: absolute;
+    top: 2.25rem;
+    right: 0;
+    height: 0;
+    overflow: auto;
+    background-color: #fff;
+    margin: 0;
+    padding-left: 0.5rem;
+    border: solid 1px #000;
+    z-index: 1000;
+}
+
+/* show ontology selector when hover on current */
+#ontology-selector:hover ul {
+    opacity: 1;
+    height: 20rem;
+}
+
+/* or on the actual ontology selector */
+#ontology-selector ul:hover {
+    opacity: 1;
+    height: 20rem;
+}
+
+#ontology-selector ul li {
+    list-style: none;
+    white-space: nowrap;
+}
+
+#tabs {
+    color: rgba(125, 125, 125, 0.8);
+    margin: 0 0.5rem;
+    padding: 0;
+}
+
+#tabs li {
+    list-style: none;
+    border-top: solid 1px;
+    border-radius: 0.5rem;
+    padding: 0.1rem 0.5rem;
+}
+
+#tabs a, #tabs span.currentpage {
+    padding: 2px;
+}
+
+#footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 0.9rem;
+    margin: 5px;
+    width: 100%;
+}
+
+#footer a {
+    margin: 0 0.5rem;
+}
+
+.skip-nav {
+    display: none;
+}
+
+.error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    font-size: 1.5rem;
+    max-width: 100%;
+}
+
+.error h2 {
+    font-size: 2rem;
+}
+
+.imageHolder {
+    overflow: auto;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.inferred {
+    border: dotted gray 1px;
+    opacity: 0.6;
+    -moz-opacity: 0.6;
+    filter: alpha(opacity=60);
+}
+
+/* ICONS */
+
+img.busy {
+    height: 1rem;
+    width: 1rem;
+    margin: auto;
+}
+
+img.button {
+    position: relative;
+    top: 8px;
+}
+
+.icon-button {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    min-width: 2.5rem;
+    height: 2.5rem;
+}
+
+.icon-button:hover {
+    background-color: rgba(207, 207, 207, 0.49);
+    border-radius: 1.25rem;
+}
+
+.icon-button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.entity-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+/* IRI */
+
+.iri {
+    color: #002;
+    font-size: smaller;
+    margin: 0 0 1rem 1rem;
+}
+
+.iri a, .iri form, .iri h3 {
+    display: inline;
+}
+
+.iri h3 {
+    margin-left: 0;
+    font-weight: normal;
+}
+
+/* Axioms */
+
+.highlight {
+    background: rgba(255, 255, 0, 0.2);
+}
+
+.axiom-category {
+    color: #1d3b91;
+    font-size: smaller;
+}
+
+.inline-button {
+    display: inline;
+}
+
+/* Paging */
+
+.paging {
+    margin-left: 0.2em;
+}
+
+.paging-arrow {
+    color: #aaa;
+}
+
+.paging-arrow a {
+    font-weight: 300;
+}
+
+.paging-arrow a:hover {
+    text-decoration: none;
+}
+
+#login {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border: 2px solid gray;
+    padding: 1rem;
+    margin: auto;
+    width: 20rem;
+    height: 15rem;
+}
+
+#login form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#login form input {
+    font-size: large;
+    width: 100%;
+}
+
+@media screen and (max-width: 800px) and (max-height: 450px) {
+
+    #burger {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 800px) and (min-height: 450px) {
+    html, body {
+        height: 100vh;
+    }
+
+    #burger {
+        display: none;
+    }
+
+    .wrapper {
+        height: 100vh;
+    }
+}
+
+@media screen and (min-width: 800px) {
+
+    body.wrapper {
+        flex-flow: column;
+    }
+
+    #burger {
+        display: none;
+    }
+
+    #title {
+        width: 99%;
+        display: flex;
+        justify-content: stretch;
+        align-items: center;
+        margin: 0.25rem 0.5rem;
+    }
+
+    #main {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        overflow: hidden;
+        width: auto;
+    }
+
+    #main.three-pane {
+        flex-grow: 2;
+        height: 72vh;
+    }
+
+    #menu {
+        width: auto;
+        overflow: initial;
+    }
+
+    #menu.hidden {
+        height: auto; /* always visible even if "hidden" from burger */
+    }
+
+    #tabs {
+        display: flex;
+        justify-content: space-evenly;
+        padding-left: 0;
+    }
+
+    #footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex: 0 1 auto;
+        width: auto;
+    }
+
+    #content {
+        flex: 2;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #search, #search-results {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 450px), (max-height: 450px) {
+
+    body, input, select {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h4 {
+        font-size: 1rem;
+    }
+}

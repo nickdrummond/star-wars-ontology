@@ -1,0 +1,109 @@
+.characteristics {
+    vertical-align: top;
+    padding-right: 5px; /* enough space for the scroller */
+    padding-left: 1rem;
+}
+
+.characteristic {
+    margin-bottom: 0.5rem;
+}
+
+.characteristic .header {
+    display: flex;
+}
+
+.characteristic .header h4 {
+    display: inline-block;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.characteristic .header .hide-trigger {
+    cursor: pointer;
+    margin-right: 0.2rem;
+}
+
+.characteristic .header .hide-trigger::before {
+    transition: rotate 0.3s ease-in-out;
+    display: inline-block;
+    color: #c7cfd5;
+    content: "▼";
+    rotate: 0;
+}
+
+.characteristic.hidden .header .hide-trigger::before {
+    rotate: -90deg;
+}
+
+.characteristic > ul, .characteristic > .table-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: auto;
+    overflow: hidden;
+
+    border: solid 1px #c7cfd5;
+    padding: 5px 5px 5px 15px;
+    margin: 0.25rem 0;
+    -moz-border-radius: 6px;
+    -webkit-border-radius: 6px;
+}
+
+.characteristic.hidden > ul, .characteristic.hidden > .table-wrapper {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    height: 0;
+}
+
+.characteristic ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+}
+
+.characteristic > ul > li {
+    padding-left: 3em; /* Space for marker */
+    text-indent: -2.5em; /* Pull first line back so all lines align */
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.characteristic li:hover {
+    background-color: rgba(132, 132, 132, 0.1);
+}
+
+.characteristic .owlobject {
+    display: inline;
+    vertical-align: baseline;
+}
+
+.characteristic .source-ont {
+    float: right;
+    font-size: 0.8rem;
+}
+
+.characteristic.object_property_assertions .Named.individual.active-entity,
+.characteristic.negative_object_property_assertions .Named.individual.active-entity,
+.characteristic.data_property_assertions .Named.individual.active-entity,
+.characteristic.negative_data_property_assertions .Named.individual.active-entity {
+    display: none;
+}
+
+.characteristic .paging button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    margin: 0 0.2rem;
+}
+
+.characteristic .paging button:disabled {
+    cursor: default;
+}
+
+ @media screen and (min-width: 800px) {
+
+    .characteristics {
+        flex: 0 1 auto;
+        overflow: auto;
+    }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-spring4-4.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Star Wars Ontology</title>
+
+    <meta charset='UTF-8'/>
+    <meta http-equiv='content-type' content='text/html;charset=UTF-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0'/>
+
+    <script type='text/javascript' th:inline='javascript'>
+        const baseUrl = '/';
+        const THEME_ATTRIBUTE = "data-theme";
+        const THEME_KEY = "theme";
+        const THEME_DEFAULT = "light";
+        let TREE_LINKS_SIMPLE = false;
+
+        // Set dark mode early to avoid flicker
+        document.documentElement.setAttribute(THEME_ATTRIBUTE, localStorage.getItem(THEME_KEY) || THEME_DEFAULT);
+    </script>
+
+    <!-- Tells search engines this is the canonical entity page regardless of the "ontId" query
+         param used to view it in a specific ontology context - avoids duplicate-content crawling. -->
+    <!--    <link rel="canonical" th:if="${canonicalUrl != null}" th:href="${canonicalUrl}"/>-->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900"
+          rel="stylesheet">
+
+    <link rel='icon' type='image/x-icon' href='static/images/favicon.ico'/>
+    <link rel='apple-touch-icon-precomposed' href='static/images/splat-152-211412.png'/>
+
+    <link rel='stylesheet' type='text/css' href='static/css/default.css'/>
+    <link rel='stylesheet' type='text/css' href='static/css/layout.css'/>
+
+    <script type='module' src='static/js/app.js'></script>
+
+    <!-- tree -->
+    <link rel='stylesheet' type='text/css' href='static/css/tree.css'/>
+    <script type='module' src='static/js/tree.js'></script>
+
+    <!-- graph -->
+<!--    <script src='static/js/libs/klay.js'></script>-->
+<!--    <script src='static/js/libs/cytoscape.min.js'></script>-->
+<!--    <script src='static/js/libs/cytoscape-klay.js'></script>-->
+
+</head>
+
+<body class="wrapper">
+
+<div id='title' th:fragment="title">
+    <h1>
+        <img alt="logo" class='icon' src='static/images/splat-24-211412.png'/>
+        <a href='#/'>Star Wars Ontology</a>
+    </h1>
+    <a class="skip-nav" href='#content'>skip to content</a>
+    <div class="group">
+        <a id="burger">&#8801;</a>
+        <form id='search-form' action="/axioms/" method='get'>
+            <label for='search' hidden>Search</label>
+            <input type='search' id='search' class='autocomplete' name='search' autocomplete="off"
+                   placeholder='search...'/>
+            <div class="search-icon-wrapper">
+                <input type='submit' class="search-icon icon" value=""/>
+            </div>
+            <ul id="search-results"></ul>
+        </form>
+    </div>
+</div>
+
+<div id='menu' th:fragment="menu">
+    <ul id='tabs' th:fragment='tabs'>
+        <li><a th:href='@{/ontologies}'>Ontologies</a></li>
+        <li><a href='#/classes/owl:Thing'>Classes</a></li>
+        <li>Individuals:
+            <a th:href='@{/individuals}'>by&nbsp;Type</a> /
+        <li>Properties:
+            <a href='#/objectproperties/owl:topObjectProperty'>Object</a> /
+<!--            <a th:href='@{/dataproperties}'>Data</a> /-->
+<!--            <a th:href='@{/annotationproperties}'>Annotation</a>-->
+        </li>
+<!--        <li><a th:href='@{/datatypes}'>Datatypes</a></li>-->
+    </ul> <!-- tabs -->
+</div> <!-- menu -->
+
+<div id="main">
+
+    <div class="side-nav primary">
+        <h4 class="header">
+            <span class="hide-trigger">
+                <span class="title">Classes</span>
+            </span>
+        </h4>
+        <div id="entity-tree" class="minihierarchy hide-target">
+        </div>
+    </div>
+
+    <div id='content'>
+
+        <div class="characteristics">
+
+        </div><!-- characteristics -->
+    </div>
+</div>
+
+<div id='footer'>
+    <a href="#" id="darkmode" class="light">&#9790;</a>
+    <a th:href="${projectInfo.url}" th:text="${projectInfo.tagline}">Project Link</a>
+    <span>Ontology Browser Lite</span>
+    <a th:href='${"mailto:" + projectInfo.contact}'>Contact</a>
+</div>
+
+
+<!-- templates -->
+
+<template id="entity-header-template">
+    <div class="entity-header">
+        <div class="entity-title">
+            <h2 data-title>Entity (Unknown)</h2>
+        </div>
+        <div class="iri">
+            <h3 data-iri></h3>
+        </div>
+    </div>
+</template>
+
+<template id="entity-characteristic-template">
+    <div data-characteristic-key class='characteristic'>
+
+        <div class="header">
+            <span class="hide-trigger">
+                <h4 data-characteristic-title></h4>
+            </span>
+            <span class="paging">
+                <span data-characteristic-count></span>
+            </span>
+        </div>
+
+        <ul class="hide-target">
+            <template id="entity-characteristic-row-template">
+                <li class="asserted">
+                    <span data-owl-object></span>
+                    <span data-source-ontology class="source-ont">
+                        <a class="ontology-uri" href="" title=""></a>
+                    </span>
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>
+
+</body>
+</html>
